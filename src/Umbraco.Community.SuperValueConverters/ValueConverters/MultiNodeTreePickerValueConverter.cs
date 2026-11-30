@@ -1,4 +1,5 @@
-﻿using Umbraco.Cms.Core.Composing;
+﻿using Umbraco.Cms.Core;
+using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.PropertyEditors;
 
@@ -16,8 +17,19 @@ internal class MultiNodeTreePickerValueConverter<T> : SuperValueConverterBase
         _modelFactory = modelFactory;
     }
 
+    public override string[] IgnoreProperties =>
+    [
+        Constants.Conventions.Content.InternalRedirectId,
+        Constants.Conventions.Content.Redirect
+    ];
+
     public override Type GetPropertyValueType(IPublishedPropertyType propertyType)
     {
+        if (IgnoreProperties.Contains(propertyType.Alias) == true)
+        {
+            return base.GetPropertyValueType(propertyType);
+        }
+
         var config = propertyType.DataType.ConfigurationAs<MultiNodePickerConfiguration>();
 
 #if NET11_0_OR_GREATER

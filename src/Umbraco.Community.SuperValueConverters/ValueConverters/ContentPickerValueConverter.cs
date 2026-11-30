@@ -1,6 +1,8 @@
-﻿using Umbraco.Cms.Core.Composing;
+﻿using Umbraco.Cms.Core;
+using Umbraco.Cms.Core.Composing;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.PropertyEditors;
+using Umbraco.Extensions;
 
 namespace Umbraco.Community.SuperValueConverters.ValueConverters;
 
@@ -16,8 +18,19 @@ internal class ContentPickerValueConverter<T> : SuperValueConverterBase
         _modelFactory = modelFactory;
     }
 
+    public override string[] IgnoreProperties =>
+    [
+        Constants.Conventions.Content.InternalRedirectId,
+        Constants.Conventions.Content.Redirect
+    ];
+
     public override Type GetPropertyValueType(IPublishedPropertyType propertyType)
     {
+        if (IgnoreProperties.InvariantContains(propertyType.Alias) == true)
+        {
+            return base.GetPropertyValueType(propertyType);
+        }
+
         string? filter = null;
 
         var multiple = false;

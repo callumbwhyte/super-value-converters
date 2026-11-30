@@ -3,6 +3,7 @@ using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.PropertyEditors;
 using Umbraco.Cms.Core.PropertyEditors.DeliveryApi;
 using Umbraco.Community.SuperValueConverters.Extensions;
+using Umbraco.Extensions;
 
 namespace Umbraco.Community.SuperValueConverters.ValueConverters;
 
@@ -15,6 +16,11 @@ public abstract class SuperValueConverterBase : PropertyValueConverterBase, IDel
         _valueConverter = valueConverter;
     }
 
+    /// <summary>
+    /// Property aliases to ignore, using the Core value converter instead
+    /// </summary>
+    public virtual string[] IgnoreProperties { get; } = [];
+
     /// <inheritdoc />
     public override bool IsConverter(IPublishedPropertyType propertyType)
     {
@@ -25,6 +31,12 @@ public abstract class SuperValueConverterBase : PropertyValueConverterBase, IDel
     public override bool? IsValue(object? value, PropertyValueLevel level)
     {
         return _valueConverter.IsValue(value, level);
+    }
+
+    /// <inheritdoc />
+    public override Type GetPropertyValueType(IPublishedPropertyType propertyType)
+    {
+        return _valueConverter.GetPropertyValueType(propertyType);
     }
 
     /// <inheritdoc />
@@ -43,6 +55,11 @@ public abstract class SuperValueConverterBase : PropertyValueConverterBase, IDel
     public override object? ConvertIntermediateToObject(IPublishedElement owner, IPublishedPropertyType propertyType, PropertyCacheLevel referenceCacheLevel, object? inter, bool preview)
     {
         var value = _valueConverter.ConvertIntermediateToObject(owner, propertyType, referenceCacheLevel, inter, preview);
+
+        if (IgnoreProperties.InvariantContains(propertyType.Alias) == true)
+        {
+            return value;
+        }
 
         var modelType = propertyType.ClrType ?? GetPropertyValueType(propertyType);
 
