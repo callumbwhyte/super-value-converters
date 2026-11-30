@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [5.0.3] - 2026-11-30
+### Fixed
+* Reinstate `IgnoreProperties` check to ignore `umbracoInternalRedirectId` for MNTP and Content pickers, previously always returned `null`
+
 ## [5.0.2] - 2026-11-19
 ### Fixed
 * Block List items without settings can't be created, switch `ModelFactory` to use `Activator` factory with typed params
@@ -155,7 +159,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/) and this 
 * README file with information about the project and screenshots
 * MIT license in the form of a LICENSE.md file
 
-[Unreleased]: https://github.com/callumbwhyte/super-value-converters/compare/release-5.0.2...HEAD
+[Unreleased]: https://github.com/callumbwhyte/super-value-converters/compare/release-5.0.3...HEAD
+[5.0.3]: https://github.com/callumbwhyte/super-value-converters/compare/release-5.0.2...release-5.0.3
 [5.0.2]: https://github.com/callumbwhyte/super-value-converters/compare/release-5.0.1...release-5.0.2
 [5.0.1]: https://github.com/callumbwhyte/super-value-converters/compare/release-5.0.0...release-5.0.1
 [5.0.0]: https://github.com/callumbwhyte/super-value-converters/compare/release-4.2.0...release-5.0.0
